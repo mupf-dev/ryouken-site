@@ -120,7 +120,7 @@ NAV_BREAKPOINTS = (1100, 990, 900)
 
 sitekit.configure(
     root=ROOT, site_name=SITE_NAME, site_short=SITE_SHORT, base_path=BASE_PATH,
-    site_url=SITE_URL, og_image="",  # z. B. "assets/img/vorschau.webp" (1200×630)
+    site_url=SITE_URL, og_image="assets/img/vorschau.png",  # 1200×630, Startseite dunkel
     nav_breakpoints=NAV_BREAKPOINTS, langs=LANGS, logo_svg=LOGO_SVG,
 )
 
