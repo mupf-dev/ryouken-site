@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roadmap · Ryōken</title>
+<meta name="description" content="How Ryōken evolves step by step – from the Azure inventory via identities and rules to attack paths, scanning and more providers.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryōken">
+<meta property="og:title" content="Roadmap · Ryōken">
+<meta property="og:description" content="How Ryōken evolves step by step – from the Azure inventory via identities and rules to attack paths, scanning and more providers.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/roadmap.html">
+<link rel="alternate" hreflang="de" href="../fahrplan.html">
+<link rel="alternate" hreflang="en" href="../en/roadmap.html">
+<link rel="alternate" hreflang="x-default" href="../fahrplan.html">
+<link rel="stylesheet" href="../assets/style.css?v=a17545faa2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="Ryōken (Cloud-Sicherheitsgraph) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><span class="brand-text"><span class="brand-name">Ryōken</span><span class="brand-sub">Cloud-Sicherheitsgraph · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/architecture.html">Architecture</a></li><li><a href="../en/roadmap.html" aria-current="page">Roadmap</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../fahrplan.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Cloud-Sicherheitsgraph</p><h1>Roadmap</h1><p class="lead">How Ryōken evolves step by step – from the Azure inventory via identities and rules to attack paths, scanning and more providers.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#principle">Principle</a></li><li><a href="#step-1">Step 1: Azure inventory (done)</a></li><li><a href="#step-2">Step 2: identities and rules (next)</a></li><li><a href="#step-3">Step 3: attack paths</a></li><li><a href="#step-4">Step 4: agentless scanning</a></li><li><a href="#step-5">Step 5: more providers</a></li><li><a href="#step-6">Step 6: breadth of the platform</a></li><li><a href="#source">Publishing the source code</a></li></ol></nav><div class="content"><article class="doc"><h2 id="principle">Principle<a class="anchor" href="#principle" aria-label="Link to this section">#</a></h2>
+<p>Ryōken is built in <strong>small, working steps</strong>. Each step ends with a usable version that is tested in our own operation. The order follows the value: inventory first, then identities and rules, then linking them into attack paths. We deliberately do not give dates.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Step</th><th scope="col">Content</th><th scope="col">Status</th></tr></thead><tbody><tr><td>1</td><td>Azure inventory, secure sign-in, inventory UI</td><td>done (version 0.1, December 2026)</td></tr><tr><td>2</td><td>Entra ID identities, core rules, findings</td><td>next</td></tr><tr><td>3</td><td>Graph core, dangerous combinations, attack paths</td><td>planned</td></tr><tr><td>4</td><td>Agentless scanning (snapshot → SBOM → OSV/NVD)</td><td>planned</td></tr><tr><td>5</td><td>More providers: Hetzner, Kubernetes, AWS, GCP</td><td>planned</td></tr><tr><td>6</td><td>CIEM, IaC scanning, compliance reports, MCP server</td><td>planned</td></tr></tbody></table></div>
+<h2 id="step-1">Step 1: Azure inventory (done)<a class="anchor" href="#step-1" aria-label="Link to this section">#</a></h2>
+<ul><li>Read-only collection of Azure via Azure Resource Graph: resources, resource groups, subscriptions.</li><li>Paging, retries on throttling, detection of deleted resources.</li><li>Inventory in Postgres, web UI with key figures, search, filters, table and detail view.</li><li>Sign-in with password (Argon2id) and mandatory TOTP, lockout after failed attempts, strict CSP.</li><li>Runs as one container (distroless, without root privileges) plus Postgres via Docker Compose.</li></ul>
+<h2 id="step-2">Step 2: identities and rules (next)<a class="anchor" href="#step-2" aria-label="Link to this section">#</a></h2>
+<ul><li>Collector for Entra ID: users, groups, service principals, managed identities, role assignments.</li><li>Store resources and identities as nodes and edges of the graph.</li><li>Rule engine with around 30 core rules based on the CIS benchmarks.</li><li>Findings in the UI, per resource and as a list.</li></ul>
+<h2 id="step-3">Step 3: attack paths<a class="anchor" href="#step-3" aria-label="Link to this section">#</a></h2>
+<ul><li>In-house in-memory graph core in Rust; Postgres remains the persistent store for nodes, edges and history.</li><li>Graph queries for dangerous combinations, e.g. "reachable from the internet" + "identity with write access" + "sensitive data".</li><li>Path search and prioritisation by path instead of by single finding.</li><li>Graph view in the UI.</li></ul>
+<h2 id="step-4">Step 4: agentless scanning<a class="anchor" href="#step-4" aria-label="Link to this section">#</a></h2>
+<ul><li>Disk snapshots, a software bill of materials (SBOM) derived from them, matched against OSV and NVD.</li><li>Initially a proven scanner behind an exchangeable interface, in the long run an in-house implementation in Rust.</li><li>Vulnerabilities flow into the graph as findings and sharpen attack paths.</li><li>The permissions this requires (creating snapshots) will be decided separately before this step.</li></ul>
+<h2 id="step-5">Step 5: more providers<a class="anchor" href="#step-5" aria-label="Link to this section">#</a></h2>
+<p>Hetzner Cloud and Kubernetes first, then AWS and GCP. Each provider is a separate collector writing into the same graph model – rules and path search then work across providers.</p>
+<h2 id="step-6">Step 6: breadth of the platform<a class="anchor" href="#step-6" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>CIEM:</strong> compute effective permissions, find unused and excessive ones.</li><li><strong>IaC scanning:</strong> check Terraform and other infrastructure definitions before roll-out.</li><li><strong>Compliance reports:</strong> BSI IT-Grundschutz and ISO 27001, derived from rules and graph.</li><li><strong>MCP server:</strong> graph, findings and paths queryable for AI assistants – read-only.</li></ul>
+<h2 id="source">Publishing the source code<a class="anchor" href="#source" aria-label="Link to this section">#</a></h2>
+<p>The source code will be published under the FSL-1.1-ALv2 once the foundations are stable. Until then, this website reports on progress. More on the license: <a href="contribute.html#license">Contribute</a>.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><p><strong>Ryōken</strong> (Cloud-Sicherheitsgraph) – Self-hosted cloud security platform in Rust: a security graph instead of finding lists. </p></div>
+    <p>Website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Ryōken itself is licensed under FSL-1.1-ALv2 (source-available). No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a class="portfolio-link" href="https://mupf-dev.github.io/en/" rel="noopener">← All projects</a> · <a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

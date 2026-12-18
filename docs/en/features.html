@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Features · Ryōken</title>
+<meta name="description" content="What Ryōken does in version 0.1 – Azure inventory, web UI, secure sign-in – and which features are planned.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryōken">
+<meta property="og:title" content="Features · Ryōken">
+<meta property="og:description" content="What Ryōken does in version 0.1 – Azure inventory, web UI, secure sign-in – and which features are planned.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/features.html">
+<link rel="alternate" hreflang="de" href="../funktionen.html">
+<link rel="alternate" hreflang="en" href="../en/features.html">
+<link rel="alternate" hreflang="x-default" href="../funktionen.html">
+<link rel="stylesheet" href="../assets/style.css?v=a17545faa2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="Ryōken (Cloud-Sicherheitsgraph) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><span class="brand-text"><span class="brand-name">Ryōken</span><span class="brand-sub">Cloud-Sicherheitsgraph · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html" aria-current="page">Features</a></li><li><a href="../en/architecture.html">Architecture</a></li><li><a href="../en/roadmap.html">Roadmap</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../funktionen.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Cloud-Sicherheitsgraph</p><h1>Features</h1><p class="lead">What Ryōken does in version 0.1 – Azure inventory, web UI, secure sign-in – and which features are planned.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#overview">Overview</a></li><li><a href="#azure">Available: Azure inventory</a></li><li><a href="#ui">Available: inventory UI</a></li><li><a href="#sign-in">Available: sign-in and hardening</a></li><li><a href="#identities">Planned: identities from Entra ID</a></li><li><a href="#graph">Planned: security graph and attack paths</a></li><li><a href="#rules">Planned: rule engine</a></li><li><a href="#scan">Planned: agentless scanning</a></li><li><a href="#more">Planned: further areas</a></li></ol></nav><div class="content"><article class="doc"><h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>Ryōken is a self-hosted cloud security platform (CNAPP). Its core value is the <strong>security graph</strong>: resources, identities, network, permissions and data are connected as nodes and edges. From this, dangerous combinations and attack paths can be derived and prioritised – instead of listing hundreds of individual findings at equal weight.</p>
+<p>Ryōken grows in small steps. This page therefore clearly separates what is <strong>available today</strong> (version 0.1, December 2026) from what is <strong>planned</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Area</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Collect Azure resources (Azure Resource Graph)</td><td>available</td></tr><tr><td>Inventory in Postgres, detection of deleted resources</td><td>available</td></tr><tr><td>Web UI: key figures, search, filters, table, detail view</td><td>available</td></tr><tr><td>Sign-in with password and mandatory TOTP</td><td>available</td></tr><tr><td>Runs as one container plus Postgres (Docker Compose)</td><td>available</td></tr><tr><td>Entra ID identities and role assignments</td><td>planned (next step)</td></tr><tr><td>Rule engine with core rules (based on CIS)</td><td>planned (next step)</td></tr><tr><td>Graph core, dangerous combinations, attack paths</td><td>planned</td></tr><tr><td>Agentless vulnerability scanning (snapshot → SBOM → OSV/NVD)</td><td>planned</td></tr><tr><td>More providers: Hetzner, Kubernetes, AWS, GCP</td><td>planned</td></tr><tr><td>CIEM, IaC scanning, compliance reports, MCP server</td><td>planned</td></tr></tbody></table></div>
+<h2 id="azure">Available: Azure inventory<a class="anchor" href="#azure" aria-label="Link to this section">#</a></h2>
+<p>Ryōken reads Azure environments <strong>strictly read-only</strong> through Azure Resource Graph. A single query returns resources, resource groups and subscriptions in one pass, across several subscriptions.</p>
+<ul><li><strong>Paging:</strong> large environments are queried page by page until all records are in.</li><li><strong>Throttling:</strong> on throttling (HTTP 429) or server errors, Ryōken waits for the time the service asks for and retries instead of aborting the run.</li><li><strong>Deleted resources:</strong> each run records which resources it has seen. Whatever no longer appears in a fully collected subscription is marked as deleted – inside one database transaction, so an aborted run marks nothing wrongly.</li><li><strong>Signing in to Azure:</strong> with a service principal holding a reader role or a short-lived access token. Ryōken needs no write permissions.</li></ul>
+<h2 id="ui">Available: inventory UI<a class="anchor" href="#ui" aria-label="Link to this section">#</a></h2>
+<p>The web UI (Svelte) is embedded in the program and served by the Rust server – no separate Node service at runtime.</p>
+<ul><li><strong>Key figures:</strong> total number of resources, per resource type and per subscription (with display names).</li><li><strong>Search and filters:</strong> search in names and resource IDs, filters by resource type and subscription.</li><li><strong>Table:</strong> name, type, resource group, region and subscription, paged.</li><li><strong>Detail view:</strong> type, resource ID, subscription, region, first and last seen, tags and all properties as Azure returns them.</li></ul>
+<h2 id="sign-in">Available: sign-in and hardening<a class="anchor" href="#sign-in" aria-label="Link to this section">#</a></h2>
+<p>A security platform holds a map of your own attack surface. Ryōken therefore protects access strictly from day one:</p>
+<ul><li><strong>Password</strong> stored as an Argon2id hash, <strong>second factor (TOTP) is mandatory</strong> – there is no sign-in without it.</li><li><strong>No code reuse:</strong> a TOTP code that has been used once is never accepted again.</li><li><strong>Lockout after failed attempts:</strong> after several failures, sign-in for the account is temporarily blocked.</li><li><strong>Sessions:</strong> random session keys, stored only as a hash; cookie with <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite=Strict</code>, limited lifetime.</li><li><strong>Strict content security policy</strong> without inline scripts, plus <code>X-Frame-Options</code>, HSTS and <code>Referrer-Policy</code>.</li><li>Users are created on the command line; the TOTP secret is shown once at that moment.</li></ul>
+<h2 id="identities">Planned: identities from Entra ID<a class="anchor" href="#identities" aria-label="Link to this section">#</a></h2>
+<p>A collector for Entra ID brings users, groups, service principals, managed identities and role assignments into the graph. Only then does it become visible <em>who</em> or <em>what</em> can access a resource – the foundation for attack paths.</p>
+<h2 id="graph">Planned: security graph and attack paths<a class="anchor" href="#graph" aria-label="Link to this section">#</a></h2>
+<p>An in-house graph core in Rust keeps the graph in memory and searches for paths: from internet-facing entry points via identities and permissions to sensitive data. Findings that would each be "medium" become visible as one connected risk and are prioritised by path. Nodes, edges and history are persisted in Postgres. The UI gets a graph view.</p>
+<h2 id="rules">Planned: rule engine<a class="anchor" href="#rules" aria-label="Link to this section">#</a></h2>
+<p>Core rules based on the CIS benchmarks check node configurations (e.g. internet-facing management ports, missing encryption, overly broad roles). Rules produce findings that the graph links into paths.</p>
+<h2 id="scan">Planned: agentless scanning<a class="anchor" href="#scan" aria-label="Link to this section">#</a></h2>
+<p>No agents on the machines: Ryōken creates disk snapshots, derives a software bill of materials (SBOM) and matches it against vulnerability databases (OSV, NVD). Initially a proven scanner does the work behind an exchangeable interface, later an in-house implementation. Whether and how snapshots are created will be decided separately before this step – until then, read permissions are enough.</p>
+<h2 id="more">Planned: further areas<a class="anchor" href="#more" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>More providers:</strong> Hetzner Cloud, Kubernetes, AWS, GCP.</li><li><strong>CIEM:</strong> evaluate effective permissions of identities and find excessive ones.</li><li><strong>IaC scanning:</strong> check infrastructure code before it is rolled out.</li><li><strong>Compliance reports:</strong> BSI IT-Grundschutz and ISO 27001.</li><li><strong>MCP server:</strong> make graph and findings queryable for AI assistants – read-only, with the same permissions as in the UI.</li></ul>
+<p>Order and status: <a href="roadmap.html">Roadmap</a>.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><p><strong>Ryōken</strong> (Cloud-Sicherheitsgraph) – Self-hosted cloud security platform in Rust: a security graph instead of finding lists. </p></div>
+    <p>Website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Ryōken itself is licensed under FSL-1.1-ALv2 (source-available). No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a class="portfolio-link" href="https://mupf-dev.github.io/en/" rel="noopener">← All projects</a> · <a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Architecture · Ryōken</title>
+<meta name="description" content="How Ryōken is built – Rust crates, Postgres plus an in-memory graph, data flow from collector via graph and rules to UI, API and MCP; read-only permissions, credentials only where it runs.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryōken">
+<meta property="og:title" content="Architecture · Ryōken">
+<meta property="og:description" content="How Ryōken is built – Rust crates, Postgres plus an in-memory graph, data flow from collector via graph and rules to UI, API and MCP; read-only permissions, credentials only where it runs.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../en/architecture.html">
+<link rel="alternate" hreflang="de" href="../architektur.html">
+<link rel="alternate" hreflang="en" href="../en/architecture.html">
+<link rel="alternate" hreflang="x-default" href="../architektur.html">
+<link rel="stylesheet" href="../assets/style.css?v=a17545faa2">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-page">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../en/index.html" aria-label="Ryōken (Cloud-Sicherheitsgraph) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><span class="brand-text"><span class="brand-name">Ryōken</span><span class="brand-sub">Cloud-Sicherheitsgraph · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../en/index.html">Home</a></li><li><a href="../en/features.html">Features</a></li><li><a href="../en/architecture.html" aria-current="page">Architecture</a></li><li><a href="../en/roadmap.html">Roadmap</a></li><li><a href="../en/docs/index.html">Docs</a></li><li><a href="../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../architektur.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><p class="eyebrow">Cloud-Sicherheitsgraph</p><h1>Architecture</h1><p class="lead">How Ryōken is built – Rust crates, Postgres plus an in-memory graph, data flow from collector via graph and rules to UI, API and MCP; read-only permissions, credentials only where it runs.</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#overview">Overview</a></li><li><a href="#principles">Principles</a></li><li><a href="#crates">Rust crates</a></li><li><a href="#storage">Storage: Postgres plus an in-memory graph</a></li><li><a href="#run">A collector run</a></li><li><a href="#operations">Operations</a></li></ol></nav><div class="content"><article class="doc"><h2 id="overview">Overview<a class="anchor" href="#overview" aria-label="Link to this section">#</a></h2>
+<p>Ryōken is a single Rust program with an embedded web UI that runs next to a Postgres database. The data flow is always the same: <strong>collector → store → graph → rules → UI, API and MCP.</strong> Version 0.1 contains the first collector, the store and the UI; the graph core and the rules are the next building blocks.</p>
+<figure class="diagram">
+<svg viewBox="0 0 760 300" role="img" aria-labelledby="arch-t arch-d">
+  <title id="arch-t">Data flow in Ryōken</title>
+  <desc id="arch-d">On the left the collectors: Azure via Azure Resource Graph is available, Entra ID and more providers are planned. They write into Postgres, which persists inventory, nodes, edges and history. From there the planned graph core loads the graph into memory; the planned rule engine flags findings that the graph core links into attack paths. On the right the outputs: web UI and API are available, an MCP server is planned. Solid borders mean available, dashed borders planned.</desc>
+  <defs><marker id="ar-ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="arrowhead" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+  <text class="s" x="10" y="18">Collectors · read-only</text>
+  <rect class="box2" x="10" y="30" width="160" height="50"/><text class="b" x="22" y="52">Azure</text><text class="s" x="22" y="69">Resource Graph</text>
+  <rect class="box3 dash" x="10" y="100" width="160" height="50"/><text class="b" x="22" y="122">Entra ID</text><text class="s" x="22" y="139">identities, roles</text>
+  <rect class="box3 dash" x="10" y="170" width="160" height="50"/><text class="b" x="22" y="192">More providers</text><text class="s" x="22" y="209">Hetzner, K8s, AWS, GCP</text>
+  <path class="ln" d="M170 55 C188 55 186 115 206 115M170 125 H206M170 195 C188 195 186 135 206 135" marker-end="url(#ar-ah)"/>
+  <rect class="box2" x="208" y="95" width="140" height="60"/><text class="b" x="220" y="118">Postgres</text><text class="s" x="220" y="135">inventory, nodes,</text><text class="s" x="220" y="148">edges, history</text>
+  <path class="ln" d="M348 112 C366 112 364 68 386 68M348 138 C366 138 364 178 386 178" marker-end="url(#ar-ah)"/>
+  <rect class="box3 dash" x="388" y="40" width="150" height="56"/><text class="b" x="400" y="63">Graph core</text><text class="s" x="400" y="80">in memory, path search</text>
+  <rect class="box3 dash" x="388" y="150" width="150" height="56"/><text class="b" x="400" y="173">Rule engine</text><text class="s" x="400" y="190">findings (CIS-based)</text>
+  <path class="ln" d="M463 150 V100" marker-end="url(#ar-ah)"/>
+  <path class="ln" d="M538 68 C566 68 566 55 596 55M538 68 C566 68 566 125 596 125M538 178 C566 178 566 195 596 195" marker-end="url(#ar-ah)"/>
+  <text class="s" x="598" y="18">Outputs · sign-in required</text>
+  <rect class="box2" x="598" y="30" width="152" height="50"/><text class="b" x="610" y="52">Web UI</text><text class="s" x="610" y="69">Svelte, embedded</text>
+  <rect class="box2" x="598" y="100" width="152" height="50"/><text class="b" x="610" y="122">API</text><text class="s" x="610" y="139">JSON, session</text>
+  <rect class="box3 dash" x="598" y="170" width="152" height="50"/><text class="b" x="610" y="192">MCP server</text><text class="s" x="610" y="209">for AI assistants</text>
+  <rect class="box2" x="10" y="256" width="26" height="18"/><text class="s" x="44" y="270">available (version 0.1)</text>
+  <rect class="box3 dash" x="210" y="256" width="26" height="18"/><text class="s" x="244" y="270">planned</text>
+</svg>
+<figcaption>Data flow: collector → store → graph → rules → UI, API and MCP.</figcaption>
+</figure>
+<h2 id="principles">Principles<a class="anchor" href="#principles" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Read-only in the cloud.</strong> Collectors read configuration and metadata; Ryōken changes nothing in the monitored environments. For Azure, a reader role is enough.</li><li><strong>Credentials only where it runs.</strong> Credentials for cloud providers are passed to the running instance as environment variables – they are not stored in the database, the source code or the image.</li><li><strong>Self-hosted.</strong> Inventory, graph and findings stay in your own environment; there is no vendor cloud service that receives data.</li><li><strong>In-house core.</strong> Graph, prioritisation, UI, API and MCP are built in Rust. External tools (such as a vulnerability scanner) only sit behind exchangeable interfaces.</li><li><strong>One program, one container.</strong> Server, UI and command line live in one binary.</li></ul>
+<h2 id="crates">Rust crates<a class="anchor" href="#crates" aria-label="Link to this section">#</a></h2>
+<p>The code is a Cargo workspace. Each concern has its own crate:</p>
+<div class="table-wrap"><table><thead><tr><th scope="col">Crate</th><th scope="col">Purpose</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>ryouken-model</code></td><td>shared data model: resources, later nodes, edges, findings</td><td>available</td></tr><tr><td><code>ryouken-store</code></td><td>Postgres access, migrations, inventory, sessions, users</td><td>available</td></tr><tr><td><code>ryouken-collect-azure</code></td><td>Azure, read-only, via Azure Resource Graph</td><td>available</td></tr><tr><td><code>ryouken-server</code></td><td>HTTP server, API, sign-in, serving the UI, command line; later MCP</td><td>available</td></tr><tr><td><code>ryouken-graph</code></td><td>in-memory graph core, path search</td><td>planned</td></tr><tr><td><code>ryouken-rules</code></td><td>rule engine and core rules</td><td>planned</td></tr><tr><td><code>ryouken-scan</code></td><td>scanner interface for agentless scanning</td><td>planned</td></tr></tbody></table></div>
+<p>The web UI is a Svelte project alongside. It is compiled to static files at build time and embedded in the binary – no Node service runs in production.</p>
+<h2 id="storage">Storage: Postgres plus an in-memory graph<a class="anchor" href="#storage" aria-label="Link to this section">#</a></h2>
+<p>Ryōken separates <strong>persistent storage</strong> from <strong>fast traversal</strong>:</p>
+<ul><li><strong>Postgres</strong> is the only persistent source: today the inventory with first and last sighting of every resource and the collector runs, in future also nodes, edges and their history.</li><li><strong>In-memory graph core</strong> (planned): for path search, Ryōken loads the graph into its own Rust data structures. Queries such as "reachable from outside → identity with write access → sensitive data" run there without asking the database at every hop.</li></ul>
+<p>A dedicated graph database is deliberately not planned. Postgres is well known, easy to back up and sufficient as persistent storage; the graph logic stays in the Rust core.</p>
+<h2 id="run">A collector run<a class="anchor" href="#run" aria-label="Link to this section">#</a></h2>
+<ol><li>The collector signs in to the provider with the credentials from the environment.</li><li>It queries all resources, resource groups and subscriptions page by page and retries throttled requests.</li><li>Results are stored in one transaction: new resources created, known ones updated, those no longer seen marked as deleted – only in subscriptions that were read completely.</li><li>The run is logged with timestamps and counters; the UI shows the latest run.</li></ol>
+<h2 id="operations">Operations<a class="anchor" href="#operations" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Container:</strong> multi-stage build, runtime image without a shell (distroless), runs without root privileges, built-in health check.</li><li><strong>Docker Compose:</strong> Ryōken and Postgres, with a TLS reverse proxy in front.</li><li><strong>Command line:</strong> create or reset users (TOTP secret shown once), start a collector run, check health.</li><li><strong>Web server hardening:</strong> strict content security policy, HSTS, protection against framing, no caching of API responses.</li></ul>
+<p>More on the security model: <a href="docs/security-model.html">documentation</a>.</p></article></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><p><strong>Ryōken</strong> (Cloud-Sicherheitsgraph) – Self-hosted cloud security platform in Rust: a security graph instead of finding lists. </p></div>
+    <p>Website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Ryōken itself is licensed under FSL-1.1-ALv2 (source-available). No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a class="portfolio-link" href="https://mupf-dev.github.io/en/" rel="noopener">← All projects</a> · <a href="../en/contribute.html#license">License</a> · <a href="../en/contribute.html#security">Report a vulnerability</a> · <a href="../en/search.html">Search</a> · <a href="../en/legal-notice.html">Legal notice</a> · <a href="../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>

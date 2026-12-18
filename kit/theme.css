@@ -1,0 +1,31 @@
+/* SPDX-FileCopyrightText: 2026 site-kit contributors
+   SPDX-License-Identifier: AGPL-3.0-or-later
+   Akzent Ryōken (Cloud-Sicherheitsplattform): warmes Orange/Bernstein wie die Ryōken-Oberfläche (#d9822b),
+   Farbton ≈ 29°, zwischen Homemgmt (≈ 20°) und kitchen-planner (≈ 37°) der Orange-Familie.
+   Prüfen: python3 tools/contrast.py */
+:root {
+  --accent: #a8560f;
+  --accent-hover: #86440b;
+  --on-accent: #ffffff;
+  --accent-text: #974c0b;
+  --accent-soft: #fcefe1;
+  --accent-soft-fg: #7a3d08;
+  --focus: #a8560f;
+  --h-accent: #d9822b;
+  --h-accent-text: #f0a862;
+  --h-on-accent: #1f1003;
+  --h-soft: #2b1a0a;
+  --h-soft-fg: #f5bd85;
+  --h-glow: 217 130 43;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --accent: #d9822b;
+    --accent-hover: #f0a862;
+    --on-accent: #1f1003;
+    --accent-text: #f0a862;
+    --accent-soft: #2b1a0a;
+    --accent-soft-fg: #f5bd85;
+    --focus: #f0a862;
+  }
+}

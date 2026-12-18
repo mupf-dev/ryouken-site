@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security model and operations · Ryōken</title>
+<meta name="description" content="How Ryōken protects itself – read-only permissions, handling of credentials, sign-in with mandatory TOTP, web server hardening and running as a container.">
+<meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ryōken">
+<meta property="og:title" content="Security model and operations · Ryōken">
+<meta property="og:description" content="How Ryōken protects itself – read-only permissions, handling of credentials, sign-in with mandatory TOTP, web server hardening and running as a container.">
+<meta property="og:locale" content="en_US">
+<meta name="theme-color" content="#0e1115">
+<link rel="canonical" href="../../en/docs/security-model.html">
+<link rel="alternate" hreflang="de" href="../../doku/sicherheitsmodell.html">
+<link rel="alternate" hreflang="en" href="../../en/docs/security-model.html">
+<link rel="alternate" hreflang="x-default" href="../../doku/sicherheitsmodell.html">
+<link rel="stylesheet" href="../../assets/style.css?v=a17545faa2">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+</head>
+<body class="k-doc">
+<a class="skip" href="#inhalt">Skip to content</a>
+<header class="site-header">
+  <div class="bar">
+    <a class="brand" href="../../en/index.html" aria-label="Ryōken (Cloud-Sicherheitsgraph) – Home">
+      <svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><span class="brand-text"><span class="brand-name">Ryōken</span><span class="brand-sub">Cloud-Sicherheitsgraph · alpha</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="hauptnav">Menu</button>
+    <nav id="hauptnav" class="mainnav" aria-label="Main navigation"><ul><li><a href="../../en/index.html">Home</a></li><li><a href="../../en/features.html">Features</a></li><li><a href="../../en/architecture.html">Architecture</a></li><li><a href="../../en/roadmap.html">Roadmap</a></li><li><a href="../../en/docs/index.html" aria-current="page">Docs</a></li><li><a href="../../en/contribute.html">Contribute</a></li></ul></nav>
+    <div class="tools">
+      <form class="search" role="search" action="../../en/search.html" method="get">
+        <label for="q" class="sr-only">Search</label>
+        <input id="q" name="q" type="search" placeholder="Search …" autocomplete="off">
+      </form>
+      <a class="lang-switch" href="../../doku/sicherheitsmodell.html" hreflang="de" lang="de" aria-label="Deutsche Fassung dieser Seite"><span aria-hidden="true">DE</span><span class="lang-long" aria-hidden="true">Deutsch</span></a>
+    </div>
+  </div>
+</header>
+<main id="inhalt" tabindex="-1">
+<header class="page-head"><div class="wrap"><nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Docs</a></li><li><span aria-current="page">Security model and operations</span></li></ol></nav><p class="eyebrow">Security &amp; operations</p><h1>Security model and operations</h1><p class="lead">How Ryōken protects itself – read-only permissions, handling of credentials, sign-in with mandatory TOTP, web server hardening and running as a container.</p><p class="meta">Adapted from: Project description and decisions</p></div></header><div class="page with-toc"><nav class="toc" aria-label="Contents of this page"><p class="toc-title">On this page</p><ol><li><a href="#why-ry-ken-itself-must-be-well-protected">Why Ryōken itself must be well protected</a></li><li><a href="#read-permissions-instead-of-write-permissions">Read permissions instead of write permissions</a></li><li><a href="#credentials">Credentials</a></li><li><a href="#sign-in">Sign-in</a></li><li><a href="#web-server-hardening">Web server hardening</a></li><li><a href="#operations">Operations</a></li><li><a href="#reporting-vulnerabilities">Reporting vulnerabilities</a></li></ol></nav><div class="content"><article class="doc"><h2 id="why-ry-ken-itself-must-be-well-protected">Why Ryōken itself must be well protected<a class="anchor" href="#why-ry-ken-itself-must-be-well-protected" aria-label="Link to this section">#</a></h2>
+<p>A cloud security platform holds a complete map of your environment – and later its weaknesses and attack paths too. For attackers, that is a valuable blueprint. Ryōken is therefore designed from the start around a small, well protected access surface.</p>
+<h2 id="read-permissions-instead-of-write-permissions">Read permissions instead of write permissions<a class="anchor" href="#read-permissions-instead-of-write-permissions" aria-label="Link to this section">#</a></h2>
+<ul><li>Collectors only need <strong>read permissions</strong> in the cloud. For Azure, a reader role on the desired subscriptions is enough.</li><li>Ryōken changes nothing in the monitored environments. Remediation stays with the people responsible and their usual tools.</li><li>The planned agentless scanning will need additional permissions (snapshots). This will be decided separately before that step; until then, read permissions remain sufficient.</li></ul>
+<h2 id="credentials">Credentials<a class="anchor" href="#credentials" aria-label="Link to this section">#</a></h2>
+<ul><li>Provider credentials are passed to the instance <strong>as environment variables where it runs</strong> – for example the details of a service principal or a short-lived access token.</li><li>They are neither stored in the database nor baked into the container image or the source code.</li></ul>
+<h2 id="sign-in">Sign-in<a class="anchor" href="#sign-in" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>Passwords</strong> are stored as Argon2id hashes.</li><li><strong>Second factor is mandatory:</strong> time-based one-time codes (TOTP) per RFC 6238, compatible with common authenticator apps. The secret is shown once when a user is created.</li><li><strong>Never twice:</strong> a code that has already been used is rejected, even within its validity window.</li><li><strong>Lockout after failed attempts:</strong> after repeated failures, sign-in for the account is blocked for a while.</li><li><strong>No hints for attackers:</strong> even for an unknown e-mail address a password hash is verified, so the response time reveals nothing.</li><li><strong>Sessions:</strong> random keys, stored in the database only as a hash; cookie with <code>HttpOnly</code>, <code>Secure</code> and <code>SameSite=Strict</code>, limited lifetime, signing out deletes the session on the server.</li><li>Users are created on the instance's command line – there is no open registration.</li></ul>
+<h2 id="web-server-hardening">Web server hardening<a class="anchor" href="#web-server-hardening" aria-label="Link to this section">#</a></h2>
+<div class="table-wrap"><table><thead><tr><th scope="col">Measure</th><th scope="col">Purpose</th></tr></thead><tbody><tr><td>Content security policy with own sources only, no inline scripts</td><td>makes cross-site scripting harder</td></tr><tr><td>Framing by other sites forbidden</td><td>prevents clickjacking</td></tr><tr><td>HSTS</td><td>enforces encrypted connections</td></tr><tr><td><code>Referrer-Policy: no-referrer</code>, <code>X-Content-Type-Options: nosniff</code></td><td>no address leakage, no type sniffing</td></tr><tr><td>No caching of API responses</td><td>no inventory data in caches</td></tr></tbody></table></div>
+<h2 id="operations">Operations<a class="anchor" href="#operations" aria-label="Link to this section">#</a></h2>
+<ul><li><strong>One container</strong> for server, UI and command line, built on a minimal runtime image without a shell (distroless), running without root privileges, with a built-in health check.</li><li><strong>Postgres</strong> as the database, run together via Docker Compose.</li><li><strong>Reverse proxy</strong> with TLS in front; the instance itself does not need to be publicly reachable.</li><li><strong>Backup:</strong> backing up the Postgres database is enough; the future in-memory graph is rebuilt from it.</li></ul>
+<h2 id="reporting-vulnerabilities">Reporting vulnerabilities<a class="anchor" href="#reporting-vulnerabilities" aria-label="Link to this section">#</a></h2>
+<p>Please report confidentially, as described on the <a href="../contribute.html#security">Contribute</a> page.</p></article><nav class="pager" aria-label="More pages"><span></span></nav></div></div>
+</main>
+<footer class="site-footer">
+  <div class="bar">
+    <div class="foot-brand"><svg class="logo" viewBox="0 0 32 32" width="28" height="28" aria-hidden="true" focusable="false"><rect width="32" height="32" rx="6" class="logo-bg"/><path d="M7.5 24L13 18.5L19 21L22.9 14M13 18.5L10.5 10M19 21L25 24.5" class="logo-wire" fill="none" stroke-linecap="round" stroke-linejoin="round" style="stroke-width:1.7"/><circle cx="7.5" cy="24" r="2" class="logo-dots"/><circle cx="13" cy="18.5" r="2.3" class="logo-dots"/><circle cx="19" cy="21" r="2" class="logo-dots"/><circle cx="10.5" cy="10" r="1.6" class="logo-dots"/><circle cx="25" cy="24.5" r="1.6" class="logo-dots"/><circle cx="24.5" cy="10.5" r="3.7" class="logo-cloud"/><circle cx="24.5" cy="10.5" r="1.3" class="logo-dots"/></svg><p><strong>Ryōken</strong> (Cloud-Sicherheitsgraph) – Self-hosted cloud security platform in Rust: a security graph instead of finding lists. </p></div>
+    <p>Website texts under <a href="https://creativecommons.org/licenses/by/4.0/deed.en" rel="license noopener">CC BY 4.0</a>. Ryōken itself is licensed under FSL-1.1-ALv2 (source-available). No cookies, no tracking, no third-party resources.</p>
+    <nav aria-label="Legal and service"><p><a class="portfolio-link" href="https://mupf-dev.github.io/en/" rel="noopener">← All projects</a> · <a href="../../en/contribute.html#license">License</a> · <a href="../../en/contribute.html#security">Report a vulnerability</a> · <a href="../../en/search.html">Search</a> · <a href="../../en/legal-notice.html">Legal notice</a> · <a href="../../en/privacy.html">Privacy policy</a></p></nav>
+  </div>
+</footer>
+<script src="../../assets/site.js?v=96e623e7dd" defer></script>
+</body>
+</html>
